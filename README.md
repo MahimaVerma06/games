@@ -5,7 +5,7 @@ A collection of small learning games. Each game lives in its own folder and is f
 | Game | Folder | About |
 |---|---|---|
 | LongHill | `longhill/` | Business, money and human nature in three stages, from lessons widely known from Warren Buffett's life and from classic business books |
-| Pip & Swap | `pip-and-swap/` | A fast trading card game against three bot traders, with a Kids Zone. Web build copied from the `pip-and-swap` repo (`web/` folder) |
+| Pip & Swap | `pip-and-swap/` (redirect only) | A fast trading card game against three bot traders, with a Kids Zone. Lives at https://pip-and-swap.github.io/ |
 
 ## Run a game
 
