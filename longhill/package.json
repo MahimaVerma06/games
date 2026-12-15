@@ -1,9 +1,0 @@
-{
-  "name": "longhill",
-  "version": "1.0.0",
-  "private": true,
-  "description": "LongHill: a three-stage learning game about business, money and human nature.",
-  "scripts": {
-    "start": "npx --yes serve . -l 5500"
-  }
-}

@@ -1,10 +1,10 @@
-/* LongHill service worker: makes the game work offline. Bump VERSION whenever you change any file. */
-const VERSION = "longhill-v2";
-const FILES = ["./", "index.html", "css/style.css", "js/data.js", "js/games.js", "js/ideas.js", "js/app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
-
-self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
-});
+/* LongHill moved to https://longhill-games.github.io/longhill/
+   This replaces the old offline worker: it clears the saved copy, removes itself and reloads open pages so they reach the redirect. */
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith("longhill-")) await caches.delete(k);
+  await self.clients.claim();
+  const pages = await self.clients.matchAll({ type: "window" });
+  await self.registration.unregister();
+  for (const p of pages) p.navigate(p.url).catch(() => {});
+})()));
